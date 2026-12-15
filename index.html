@@ -41,6 +41,9 @@ tailwind.config = { theme: { extend: {
   /* Photo slider dots */
   .dot{width:8px;height:8px;border-radius:9999px;background:rgba(255,255,255,.4);transition:background .2s,transform .2s}
   .dot[aria-current="true"]{background:#ef4444;transform:scale(1.25)}
+  /* Photo frame: letterboxed photos get a blurred copy of themselves as backdrop */
+  [data-slider]::before{content:"";position:absolute;inset:-24px;background:var(--bg,none) center/cover no-repeat;filter:blur(24px) brightness(.5) saturate(1.2);opacity:0;transition:opacity .3s}
+  [data-slider].has-bg::before{opacity:1}
   /* Video modal */
   html:has(dialog[open]){overflow:hidden}
   dialog#vmodal{width:min(960px,92vw);max-width:none;padding:0;border:1px solid #232936;border-radius:14px;background:#131722;color:#f8fafc;overflow:hidden;box-shadow:0 0 60px rgba(124,58,237,.25)}
@@ -460,15 +463,20 @@ if (!reduce && matchMedia('(hover:hover)').matches) {
 document.querySelectorAll('[data-slider]').forEach(box => {
   const slides = [...box.querySelectorAll('[data-slide]')];
   let cur = 0;
-  // Frame height follows the current photo's ratio (clamped so very tall/wide photos stay sensible); photo is never cropped
+  // Every photo frame has the same ratio, so cards line up. Photos close to that ratio
+  // (e.g. 16:9 on a 4:3 frame) fill it with a small crop; much taller or wider photos
+  // are shown whole on a blurred backdrop.
+  const FRAME_RATIO = 4 / 3;   // 1.2 = taller frames (more crop on wide photos), 1.5 = shorter
+  const fitsFrame = im => { const r = (im.naturalWidth / im.naturalHeight) / FRAME_RATIO; return r >= 0.85 && r <= 1.5; };
   const fit = () => {
+    box.style.aspectRatio = String(FRAME_RATIO);
+    slides.forEach(im => { if (im.naturalWidth) im.style.objectFit = fitsFrame(im) ? 'cover' : 'contain'; });
     const im = slides[cur];
     if (!im || !im.naturalWidth) return;
-    const r = Math.min(2.2, Math.max(0.75, im.naturalWidth / im.naturalHeight));
-    box.style.height = Math.round(box.clientWidth / r) + 'px';
+    box.classList.toggle('has-bg', !fitsFrame(im));
+    box.style.setProperty('--bg', 'url("' + im.currentSrc + '")');
   };
   slides.forEach(im => { im.addEventListener('load', fit); });
-  addEventListener('resize', fit);
   fit();
   if (slides.length < 2) { box.querySelectorAll('[data-prev],[data-next],[data-dots]').forEach(b => b.remove()); return; }
   const dotsBox = box.querySelector('[data-dots]');
