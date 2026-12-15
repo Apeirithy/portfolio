@@ -133,19 +133,19 @@ tailwind.config = { theme: { extend: {
     <article class="reveal rounded-xl border border-l-2 border-edge border-l-red-500 bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-red-500 hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <h3 class="font-display text-lg font-semibold"><span class="mr-2 font-mono text-red-500" aria-hidden="true">//</span>Hardware &amp; EDA</h3>
       <ul class="flex flex-wrap gap-2 mt-4">
-        <li class="tag">ESP32-S3 dual-core</li><li class="tag">Xilinx Artix-7 (Nexys A7)</li><li class="tag">EasyEDA PCB routing</li><li class="tag">CNC PCB engraving</li><li class="tag">3D prototyping</li>
+        <li class="tag">ESP32 / ESP32-S3 dual-core</li><li class="tag">ATmega328P</li><li class="tag">Xilinx Artix-7 (Nexys A7)</li><li class="tag">EasyEDA PCB routing</li><li class="tag">CNC PCB engraving</li><li class="tag">3D printing &amp; laser cutting</li><li class="tag">Motor drivers (BTS7960, DRV8833)</li><li class="tag">Analog Op-Amp (LM741)</li><li class="tag">Li-ion 3S6P + BMS</li>
       </ul>
     </article>
     <article class="reveal rounded-xl border border-l-2 border-edge border-l-red-500 bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-red-500 hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <h3 class="font-display text-lg font-semibold"><span class="mr-2 font-mono text-red-500" aria-hidden="true">//</span>Infrastructure &amp; Security</h3>
       <ul class="flex flex-wrap gap-2 mt-4">
-        <li class="tag">Cisco IOS</li><li class="tag">OSPF multi-area, MD5 auth</li><li class="tag">VLAN trunking / SVI</li><li class="tag">Extended ACL</li><li class="tag">DHCP snooping</li><li class="tag">Sticky port security</li>
+        <li class="tag">Cisco IOS &amp; Packet Tracer</li><li class="tag">OSPF multi-area, MD5 auth</li><li class="tag">VLAN trunking / SVI</li><li class="tag">Extended ACL</li><li class="tag">DHCP snooping</li><li class="tag">Sticky port security</li>
       </ul>
     </article>
     <article class="reveal rounded-xl border border-l-2 border-edge border-l-red-500 bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-red-500 hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <h3 class="font-display text-lg font-semibold"><span class="mr-2 font-mono text-red-500" aria-hidden="true">//</span>Protocols &amp; Cloud</h3>
       <ul class="flex flex-wrap gap-2 mt-4">
-        <li class="tag">Firebase RTDB &amp; Storage</li><li class="tag">MQTT</li><li class="tag">Server-Sent Events</li><li class="tag">I2C / SPI / UART</li><li class="tag">Headless Linux</li>
+        <li class="tag">Firebase RTDB &amp; Storage</li><li class="tag">ESP-NOW</li><li class="tag">REST API (CallMeBot)</li><li class="tag">MQTT</li><li class="tag">Server-Sent Events</li><li class="tag">I2C / SPI / UART</li><li class="tag">Headless Linux</li><li class="tag">Sensor telemetry (ToF, ultrasonic, ACS712)</li>
       </ul>
     </article>
   </div>
@@ -166,11 +166,11 @@ tailwind.config = { theme: { extend: {
 
     <!-- 01 Square (top row) -->
     <article data-cat="embedded" data-id="square" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video border-b border-slate-800 bg-frame" data-slider>
-        <img data-slide src="assets/square_preview.png" alt="Square Smart Parcel Box, photo 1" class="absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/square_preview_2.png" alt="Square Smart Parcel Box, photo 2" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/square_preview_3.png" alt="Square Smart Parcel Box, photo 3" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/square_preview_4.png" alt="Square Smart Parcel Box, photo 4" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/square_preview.png" alt="Square Smart Parcel Box, photo 1" class="absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/square_preview_2.png" alt="Square Smart Parcel Box, photo 2" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/square_preview_3.png" alt="Square Smart Parcel Box, photo 3" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/square_preview_4.png" alt="Square Smart Parcel Box, photo 4" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
         <button type="button" data-prev aria-label="Previous photo" class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8249;</button>
         <button type="button" data-next aria-label="Next photo" class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8250;</button>
         <div data-dots class="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-2"></div>
@@ -189,12 +189,11 @@ tailwind.config = { theme: { extend: {
       </div>
     </article>
 
-    <!-- 02 Modular Trolley (top row) -->
     <article data-cat="embedded" data-id="trolley" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video border-b border-slate-800 bg-frame" data-slider>
-        <img data-slide src="assets/modular_trolley_1.png" alt="Modular IoT Electric Trolley, photo 1" class="absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/modular_trolley_2.png" alt="Modular IoT Electric Trolley, photo 2" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/modular_trolley_3.png" alt="Modular IoT Electric Trolley, photo 3" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/modular_trolley_1.png" alt="Modular IoT Electric Trolley, photo 1" class="absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/modular_trolley_2.png" alt="Modular IoT Electric Trolley, photo 2" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/modular_trolley_3.png" alt="Modular IoT Electric Trolley, photo 3" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
         <button type="button" data-prev aria-label="Previous photo" class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8249;</button>
         <button type="button" data-next aria-label="Next photo" class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8250;</button>
         <div data-dots class="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-2"></div>
@@ -213,50 +212,11 @@ tailwind.config = { theme: { extend: {
       </div>
     </article>
 
-    <!-- 03 MeterVin (top row) -->
-    <article data-cat="embedded" data-id="metervin" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video bg-frame">
-        <img src="assets/metervin_meter.png" alt="MeterVin Hardware" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
-      </div>
-      <div class="flex flex-1 flex-col p-6">
-        <p class="font-mono text-xs text-sensor">Embedded &amp; IoT</p>
-        <h3 class="font-display text-xl font-bold mt-2">MeterVin: IoT Ultrasonic Distance Meter</h3>
-        <p class="text-mute text-sm leading-relaxed mt-3">A contactless distance meter that sends readings to WhatsApp through the CallMeBot REST API, with an enclosure calibrated for accurate readings.</p>
-        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
-          <dt>Sensing</dt><dd>Ultrasonic, contactless</dd><dt>Telemetry</dt><dd>WhatsApp messages</dd><dt>API</dt><dd>CallMeBot REST</dd><dt>Calibration</dt><dd>Enclosure-aware</dd>
-        </dl>
-        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
-          <ul class="flex flex-wrap gap-2"><li class="tag">IoT</li><li class="tag">REST API</li><li class="tag">Ultrasonic</li></ul>
-          <a href="https://github.com/Apeirithy/MeterVin-IoT-Ultrasonic-Meter" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- 04 Hydroponic -->
-    <article data-cat="embedded" data-id="hydroponic" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video bg-frame">
-        <img src="assets/hydroponic_cover.png" alt="Automated Hydroponic Rain Cover" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
-      </div>
-      <div class="flex flex-1 flex-col p-6">
-        <p class="font-mono text-xs text-sensor">Embedded &amp; Automation</p>
-        <h3 class="font-display text-xl font-bold mt-2">Automated Hydroponic Rain Cover</h3>
-        <p class="text-mute text-sm leading-relaxed mt-3">An automated mechanical tarp system designed to shield hydroponic plants from rain, preventing nutrient leaching.</p>
-        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
-          <dt>Logic</dt><dd>Analog Op-Amp (LM741)</dd><dt>Sensor</dt><dd>Rain sensor</dd><dt>Actuators</dt><dd>Dual 12V DC gearbox motors</dd><dt>Mechanism</dt><dd>Timing belt &amp; 3D-printed parts</dd><dt>Feedback</dt><dd>Mechanical limit switches</dd>
-        </dl>
-        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
-          <ul class="flex flex-wrap gap-2"><li class="tag">3D Printing</li><li class="tag">Analog Circuit</li><li class="tag">EasyEDA</li></ul>
-          <a href="https://github.com/Apeirithy/Automated-Hydroponic-Roof-Cover" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- 05 Vending -->
     <article data-cat="embedded" data-id="vending" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video border-b border-slate-800 bg-frame" data-slider>
-        <img data-slide src="assets/vending_machine.png" alt="Smart Mini Vending Machine, photo 1" class="absolute inset-0 h-full w-full object-cover opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/vending_machine_2.png" alt="Smart Mini Vending Machine, photo 2" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
-        <img data-slide src="assets/vending_machine_3.png" alt="Smart Mini Vending Machine, photo 3" class="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/vending_machine.png" alt="Smart Mini Vending Machine, photo 1" class="absolute inset-0 h-full w-full object-contain opacity-100 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/vending_machine_2.png" alt="Smart Mini Vending Machine, photo 2" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
+        <img data-slide src="assets/vending_machine_3.png" alt="Smart Mini Vending Machine, photo 3" class="absolute inset-0 h-full w-full object-contain opacity-0 transition-opacity duration-300" onerror="this.style.display='none'">
         <button type="button" data-prev aria-label="Previous photo" class="absolute left-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8249;</button>
         <button type="button" data-next aria-label="Next photo" class="absolute right-2 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-obsidian/70 text-lg leading-none text-white backdrop-blur transition hover:bg-sensor active:scale-95">&#8250;</button>
         <div data-dots class="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-2"></div>
@@ -275,10 +235,45 @@ tailwind.config = { theme: { extend: {
       </div>
     </article>
 
-    <!-- 06 CNIS -->
+    <article data-cat="embedded" data-id="hydroponic" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/hydroponic_cover.png" alt="Automated Hydroponic Rain Cover" class="absolute inset-0 h-full w-full object-contain opacity-100" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-1 flex-col p-6">
+        <p class="font-mono text-xs text-sensor">Embedded &amp; Automation</p>
+        <h3 class="font-display text-xl font-bold mt-2">Automated Hydroponic Rain Cover</h3>
+        <p class="text-mute text-sm leading-relaxed mt-3">An automated mechanical tarp system designed to shield hydroponic plants from rain, preventing nutrient leaching.</p>
+        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
+          <dt>Logic</dt><dd>Analog Op-Amp (LM741)</dd><dt>Sensor</dt><dd>Rain sensor</dd><dt>Actuators</dt><dd>Dual 12V DC gearbox motors</dd><dt>Mechanism</dt><dd>Timing belt &amp; 3D-printed parts</dd><dt>Feedback</dt><dd>Mechanical limit switches</dd>
+        </dl>
+        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+          <ul class="flex flex-wrap gap-2"><li class="tag">3D Printing</li><li class="tag">Analog Circuit</li><li class="tag">EasyEDA</li></ul>
+          <a href="https://github.com/Apeirithy/Automated-Hydroponic-Roof-Cover" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article data-cat="embedded" data-id="metervin" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/metervin_meter.png" alt="MeterVin Hardware" class="absolute inset-0 h-full w-full object-contain opacity-100" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-1 flex-col p-6">
+        <p class="font-mono text-xs text-sensor">Embedded &amp; IoT</p>
+        <h3 class="font-display text-xl font-bold mt-2">MeterVin: IoT Ultrasonic Distance Meter</h3>
+        <p class="text-mute text-sm leading-relaxed mt-3">A contactless distance meter that sends readings to WhatsApp through the CallMeBot REST API, with an enclosure calibrated for accurate readings.</p>
+        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
+          <dt>Sensing</dt><dd>Ultrasonic, contactless</dd><dt>Telemetry</dt><dd>WhatsApp messages</dd><dt>API</dt><dd>CallMeBot REST</dd><dt>Calibration</dt><dd>Enclosure-aware</dd>
+        </dl>
+        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+          <ul class="flex flex-wrap gap-2"><li class="tag">IoT</li><li class="tag">REST API</li><li class="tag">Ultrasonic</li></ul>
+          <a href="https://github.com/Apeirithy/MeterVin-IoT-Ultrasonic-Meter" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
     <article data-cat="network" data-id="cnis" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video bg-frame">
-        <img src="assets/cnis_topology.png" alt="Campus Network Topology" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/cnis_topology.png" alt="Campus Network Topology" class="absolute inset-0 h-full w-full object-contain opacity-100" onerror="this.style.display='none'">
       </div>
       <div class="flex flex-1 flex-col p-6">
         <p class="font-mono text-xs text-sensor">Network &amp; Logic</p>
@@ -294,10 +289,9 @@ tailwind.config = { theme: { extend: {
       </div>
     </article>
 
-    <!-- 07 FPGA (last) -->
     <article data-cat="network" data-id="fpga" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
-      <div class="relative aspect-video bg-frame">
-        <img src="assets/fpga_board.png" alt="Nexys A7 Board Demo" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/fpga_board.png" alt="Nexys A7 Board Demo" class="absolute inset-0 h-full w-full object-contain opacity-100" onerror="this.style.display='none'">
       </div>
       <div class="flex flex-1 flex-col p-6">
         <p class="font-mono text-xs text-sensor">Network &amp; Logic</p>
@@ -433,6 +427,17 @@ if (!reduce && matchMedia('(hover:hover)').matches) {
 // Photo sliders: any box with [data-slider] and 2+ [data-slide] images
 document.querySelectorAll('[data-slider]').forEach(box => {
   const slides = [...box.querySelectorAll('[data-slide]')];
+  let cur = 0;
+  // Frame height follows the current photo's ratio (clamped so very tall/wide photos stay sensible); photo is never cropped
+  const fit = () => {
+    const im = slides[cur];
+    if (!im || !im.naturalWidth) return;
+    const r = Math.min(2.2, Math.max(0.75, im.naturalWidth / im.naturalHeight));
+    box.style.height = Math.round(box.clientWidth / r) + 'px';
+  };
+  slides.forEach(im => { im.addEventListener('load', fit); });
+  addEventListener('resize', fit);
+  fit();
   if (slides.length < 2) { box.querySelectorAll('[data-prev],[data-next],[data-dots]').forEach(b => b.remove()); return; }
   const dotsBox = box.querySelector('[data-dots]');
   let i = 0;
@@ -445,6 +450,7 @@ document.querySelectorAll('[data-slider]').forEach(box => {
   });
   function go(n) {
     i = (n + slides.length) % slides.length;
+    cur = i; fit();
     slides.forEach((sl, k) => { sl.classList.toggle('opacity-100', k === i); sl.classList.toggle('opacity-0', k !== i); });
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
   }
