@@ -409,17 +409,33 @@ cards.forEach(card => {
   const vid = VIDEOS[card.dataset.id];
   if (!vid) return;
   const title = card.querySelector('h3').textContent.trim();
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'inline-flex items-center gap-2 rounded-lg border border-sensor/70 px-3 py-1.5 text-sm text-red-300 transition-all duration-200 hover:border-sensor hover:bg-sensor/10 hover:text-red-200 hover:shadow-[0_0_14px_rgba(239,68,68,0.45)] active:scale-95';
-  btn.setAttribute('aria-label', 'Watch demo video: ' + title);
-  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch demo';
-  btn.addEventListener('click', () => {
-    lastFocus = btn;
+  const playIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+  const openVideo = (trigger) => {
+    lastFocus = trigger;
     vtitle.textContent = title;
     vframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
     vmodal.showModal();
-  });
+  };
+
+  // 1) Badge di pojok kanan atas thumbnail
+  const box = card.querySelector('[data-slider]');
+  const badge = document.createElement('button');
+  badge.type = 'button';
+  badge.className = 'pulse absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-sensor px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-red-500 active:scale-95';
+  badge.setAttribute('aria-label', 'Watch demo video: ' + title);
+  badge.innerHTML = playIcon + 'Watch demo';
+  badge.addEventListener('click', () => openVideo(badge));
+  box.appendChild(badge);
+
+  // 2) Tombol di bawah kartu, sekarang solid
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-flex items-center gap-2 rounded-lg bg-sensor px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_18px_rgba(239,68,68,0.55)] active:scale-95';
+  btn.setAttribute('aria-label', 'Watch demo video: ' + title);
+  btn.innerHTML = playIcon + 'Watch demo';
+  btn.addEventListener('click', () => openVideo(btn));
+
   const gh = card.querySelector('a[href*="github.com"]');
   const wrap = document.createElement('div');
   wrap.className = 'flex items-center gap-4';
