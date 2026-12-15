@@ -16,8 +16,32 @@ tailwind.config = { theme: { extend: {
 }}}
 </script>
 <style>
-  body{background:#090a0f;color:#f8fafc;
-    background-image:radial-gradient(#232936 1px,transparent 1px);background-size:26px 26px;}
+  body{background:#090a0f;color:#f8fafc}
+  /* Blueprint grid: fine lines every 32px, major lines every 160px */
+  .bg-grid,.bg-spot,.bg-glow{position:fixed;inset:0;pointer-events:none;z-index:-1}
+  .bg-grid{background-image:
+    linear-gradient(rgba(99,102,241,.10) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(99,102,241,.10) 1px,transparent 1px),
+    linear-gradient(rgba(99,102,241,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(99,102,241,.045) 1px,transparent 1px);
+    background-size:160px 160px,160px 160px,32px 32px,32px 32px;
+    -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+  /* Cursor spotlight: same grid, brighter, revealed only around the pointer */
+  .bg-spot,.bg-glow{opacity:0;transition:opacity .4s}
+  .bg-spot{background-image:
+    linear-gradient(rgba(239,68,68,.30) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(239,68,68,.30) 1px,transparent 1px),
+    linear-gradient(rgba(129,140,248,.26) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(129,140,248,.26) 1px,transparent 1px);
+    background-size:160px 160px,160px 160px,32px 32px,32px 32px;
+    -webkit-mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),#000,transparent);
+    mask-image:radial-gradient(240px circle at var(--mx,50%) var(--my,30%),#000,transparent)}
+  .bg-glow{background:radial-gradient(460px circle at var(--mx,50%) var(--my,30%),rgba(124,58,237,.13),transparent 70%)}
+  @media (hover:hover) and (prefers-reduced-motion:no-preference){.has-pointer .bg-spot,.has-pointer .bg-glow{opacity:1}}
+  /* Video modal */
+  html:has(dialog[open]){overflow:hidden}
+  dialog#vmodal{width:min(960px,92vw);max-width:none;padding:0;border:1px solid #232936;border-radius:14px;background:#131722;color:#f8fafc;overflow:hidden;box-shadow:0 0 60px rgba(124,58,237,.25)}
+  dialog#vmodal::backdrop{background:rgba(5,6,10,.82);backdrop-filter:blur(4px)}
   body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
     background:radial-gradient(60% 40% at 80% 0%,rgba(124,58,237,.18),transparent),radial-gradient(40% 30% at 0% 60%,rgba(239,68,68,.06),transparent);}
   :focus-visible{outline:2px solid #6366f1;outline-offset:3px}
@@ -43,6 +67,9 @@ tailwind.config = { theme: { extend: {
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="font-sans antialiased">
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-spot" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
 
 <!-- NAV -->
 <header class="sticky top-0 z-50 border-b border-edge bg-obsidian/85 backdrop-blur">
@@ -135,14 +162,14 @@ tailwind.config = { theme: { extend: {
   <div id="grid" class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
 
     <!-- 01 -->
-    <article data-cat="embedded" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="embedded" data-id="square" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/square_preview.png" alt="Square Smart Parcel Box" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
       <div class="flex flex-1 flex-col p-6">
         <p class="flex items-center gap-2 font-mono text-xs"><span class="rounded bg-sensor px-2 py-0.5 font-medium text-white">Featured</span><span class="text-sensor">Embedded &amp; IoT</span></p>
         <h3 class="font-display text-xl font-bold mt-2">Square: Smart &amp; Secure Parcel Box</h3>
-        <p class="text-mute text-sm leading-relaxed mt-3">An IoT-enabled smart drop-box for secure contactless deliveries, features camera capture and automated lock triggers upon parcel detection. Driven by an ESP32-S3 under FreeRTOS, it ensures zero data loss during network drops via a MicroSD FIFO buffer synced to Firebase.</p>
+        <p class="text-mute text-sm leading-relaxed mt-3">A dual-core ESP32-S3 running FreeRTOS coordinates an OV2640 camera, a ToF distance sensor and a solenoid lock. If the network drops, captures queue in a MicroSD FIFO buffer and upload to Firebase when the connection returns.</p>
         <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
           <dt>MCU</dt><dd>ESP32-S3, dual-core</dd><dt>OS</dt><dd>FreeRTOS</dd><dt>Sensors</dt><dd>OV2640, ToF</dd><dt>Actuator</dt><dd>Solenoid lock</dd><dt>Buffer</dt><dd>MicroSD FIFO</dd><dt>Cloud</dt><dd>Firebase</dd>
         </dl>
@@ -154,7 +181,7 @@ tailwind.config = { theme: { extend: {
     </article>
 
     <!-- 02 -->
-    <article data-cat="network" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="network" data-id="cnis" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/cnis_topology.png" alt="Campus Network Topology" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
@@ -173,7 +200,7 @@ tailwind.config = { theme: { extend: {
     </article>
 
     <!-- 03 -->
-    <article data-cat="network" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="network" data-id="fpga" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/fpga_board.png" alt="Nexys A7 Board Demo" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
@@ -192,14 +219,14 @@ tailwind.config = { theme: { extend: {
     </article>
 
     <!-- 04 -->
-    <article data-cat="embedded" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="embedded" data-id="vending" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/vending_machine.png" alt="Smart Mini Vending Machine" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
       <div class="flex flex-1 flex-col p-6">
         <p class="font-mono text-xs text-sensor">Embedded &amp; IoT</p>
         <h3 class="font-display text-xl font-bold mt-2">Smart Mini Vending Machine</h3>
-        <p class="text-mute text-sm leading-relaxed mt-3">A compact vending machine on a custom-routed single-layer PCB, with spiral dispensers and a laser-cut chassis.</p>
+        <p class="text-mute text-sm leading-relaxed mt-3">A compact vending machine on a custom-routed single-layer PCB, with two spiral dispensers and a laser-cut chassis.</p>
         <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
           <dt>MCU</dt><dd>ATmega328P</dd><dt>Driver</dt><dd>DRV8833, dual motor</dd><dt>PCB</dt><dd>Single-layer, custom</dd><dt>Body</dt><dd>Laser-cut chassis</dd>
         </dl>
@@ -211,7 +238,7 @@ tailwind.config = { theme: { extend: {
     </article>
 
     <!-- 05 -->
-    <article data-cat="embedded" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="embedded" data-id="metervin" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/metervin_meter.png" alt="MeterVin Hardware" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
@@ -230,7 +257,7 @@ tailwind.config = { theme: { extend: {
     </article>
 
     <!-- 06 -->
-    <article data-cat="embedded" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+    <article data-cat="embedded" data-id="hydroponic" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <div class="relative aspect-video bg-frame">
         <img src="assets/hydroponic_cover.png" alt="Automated Hydroponic Rain Cover" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
       </div>
@@ -244,6 +271,25 @@ tailwind.config = { theme: { extend: {
         <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
           <ul class="flex flex-wrap gap-2"><li class="tag">3D Printing</li><li class="tag">Analog Circuit</li><li class="tag">EasyEDA</li></ul>
           <a href="https://github.com/Apeirithy/Automated-Hydroponic-Roof-Cover" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 07 -->
+    <article data-cat="embedded" data-id="trolley" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+      <div class="relative aspect-video bg-frame">
+        <img src="assets/modular_trolley.png" alt="Modular IoT Electric Trolley" class="w-full h-full object-cover rounded-t-xl border-b border-slate-800" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-1 flex-col p-6">
+        <p class="flex items-center gap-2 font-mono text-xs"><span class="text-sensor">Embedded &amp; IoT</span></p>
+        <h3 class="font-display text-xl font-bold mt-2">Modular IoT Electric Trolley</h3>
+        <p class="text-mute text-sm leading-relaxed mt-3">A clamp-on electric drive pod that adds powered assistance to a folding platform trolley without modifying it. A handheld ESP32 joystick controls the drive wirelessly over ESP-NOW, while battery current and voltage telemetry stream to a smartphone.</p>
+        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
+          <dt>Drive</dt><dd>775 DC gearbox, 12V 110 RPM</dd><dt>Driver</dt><dd>BTS7960, PWM soft start</dd><dt>Wireless</dt><dd>2&times; ESP32, ESP-NOW</dd><dt>Sensing</dt><dd>ACS712 current, voltage divider</dd><dt>Power</dt><dd>3S6P 18650, 12Ah, 3S 20A BMS</dd><dt>Load tested</dt><dd>80-150 kg</dd><dt>Mount</dt><dd>Non-destructive U-bolt clamp</dd>
+        </dl>
+        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+          <ul class="flex flex-wrap gap-2"><li class="tag">ESP32</li><li class="tag">ESP-NOW</li><li class="tag">BTS7960</li></ul>
+          <a href="https://github.com/Apeirithy/Modular-IoT-Electric-Trolley" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
         </div>
       </div>
     </article>
@@ -275,6 +321,17 @@ tailwind.config = { theme: { extend: {
   </div>
 </footer>
 
+<!-- Demo video modal -->
+<dialog id="vmodal" aria-labelledby="vtitle">
+  <div class="flex items-center justify-between gap-4 border-b border-edge bg-frame px-4 py-3">
+    <p id="vtitle" class="font-display font-semibold truncate"></p>
+    <button id="vclose" type="button" class="rounded-lg border border-slate-700 px-3 py-1 text-sm text-slate-200 transition-all hover:border-sensor hover:text-white active:scale-95" aria-label="Close video">Close &#10005;</button>
+  </div>
+  <div class="aspect-video bg-black">
+    <iframe id="vframe" class="h-full w-full" title="Project demo video" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+</dialog>
+
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -298,6 +355,61 @@ buttons.forEach(btn => btn.addEventListener('click', () => {
     if (show) { c.classList.remove('card-in'); void c.offsetWidth; c.classList.add('card-in'); }
   });
 }));
+
+// Demo videos: paste a YouTube (unlisted) video ID per project (youtu.be/ID or ?v=ID).
+// Leave '' and that card shows no "Watch demo" button. Thumbnails stay as photos.
+const VIDEOS = {
+  square: '-ZhSldYhqhk',
+  cnis: '',
+  fpga: 'ouHHwR-JoAE',
+  vending: 'EqsmP9JuczM',
+  metervin: '',
+  hydroponic: 'wRM6VF9FyS4',
+  trolley: ''
+};
+const vmodal = document.getElementById('vmodal');
+const vframe = document.getElementById('vframe');
+const vtitle = document.getElementById('vtitle');
+let lastFocus = null;
+cards.forEach(card => {
+  const vid = VIDEOS[card.dataset.id];
+  if (!vid) return;
+  const title = card.querySelector('h3').textContent.trim();
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-flex items-center gap-2 rounded-lg border border-sensor/70 px-3 py-1.5 text-sm text-red-300 transition-all duration-200 hover:border-sensor hover:bg-sensor/10 hover:text-red-200 hover:shadow-[0_0_14px_rgba(239,68,68,0.45)] active:scale-95';
+  btn.setAttribute('aria-label', 'Watch demo video: ' + title);
+  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch demo';
+  btn.addEventListener('click', () => {
+    lastFocus = btn;
+    vtitle.textContent = title;
+    vframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
+    vmodal.showModal();
+  });
+  const gh = card.querySelector('a[href*="github.com"]');
+  const wrap = document.createElement('div');
+  wrap.className = 'flex items-center gap-4';
+  gh.parentNode.insertBefore(wrap, gh);
+  wrap.append(btn, gh);
+});
+vmodal.addEventListener('close', () => { vframe.src = 'about:blank'; if (lastFocus) lastFocus.focus(); });
+vmodal.addEventListener('click', e => { if (e.target === vmodal) vmodal.close(); });
+document.getElementById('vclose').addEventListener('click', () => vmodal.close());
+
+// Background spotlight follows the cursor (mouse devices only)
+if (!reduce && matchMedia('(hover:hover)').matches) {
+  const root = document.documentElement;
+  let raf = 0, x = 0, y = 0;
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(() => {
+      root.style.setProperty('--mx', x + 'px');
+      root.style.setProperty('--my', y + 'px');
+      root.classList.add('has-pointer');
+      raf = 0;
+    });
+  }, { passive: true });
+}
 
 // Terminal typewriter
 const lines = [
