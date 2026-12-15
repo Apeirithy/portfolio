@@ -100,7 +100,7 @@ tailwind.config = { theme: { extend: {
       Nicholas Laurensius <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo2 to-vidar">Halim</span>
     </h1>
     <p class="font-mono text-sm text-indigo-300 mt-5">Computer Engineering @ BINUS University</p>
-    <p class="mt-5 text-mute text-lg leading-relaxed max-w-xl">I design and build connected embedded systems and custom hardware prototypes. My work connects real-time microcontroller firmware, physical CAD fabrication, and network infrastructure into reliable edge-to-cloud IoT solutions.</p>
+    <p class="mt-5 text-mute text-lg leading-relaxed max-w-xl">I design, deploy, and troubleshoot connected embedded systems, automation prototypes, and resilient network infrastructure. My work connects real-time microcontroller firmware, physical CAD fabrication, and Linux-based services into reliable edge-to-cloud IoT solutions.</p>
     <div class="mt-9 flex flex-wrap gap-4">
       <a href="#projects" class="rounded-lg bg-vidar px-6 py-3 font-medium text-white transition-all duration-200 hover:bg-sensor hover:shadow-[0_0_24px_rgba(239,68,68,0.45)] active:scale-95">View Projects</a>
       <a href="cv.pdf" download class="rounded-lg bg-red-600 px-6 py-3 font-medium text-white transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_24px_rgba(239,68,68,0.45)] active:scale-95">Download CV</a>
@@ -139,13 +139,13 @@ tailwind.config = { theme: { extend: {
     <article class="reveal rounded-xl border border-l-2 border-edge border-l-red-500 bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-red-500 hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <h3 class="font-display text-lg font-semibold"><span class="mr-2 font-mono text-red-500" aria-hidden="true">//</span>Infrastructure &amp; Security</h3>
       <ul class="flex flex-wrap gap-2 mt-4">
-        <li class="tag">Cisco IOS &amp; Packet Tracer</li><li class="tag">OSPF multi-area, MD5 auth</li><li class="tag">VLAN trunking / SVI</li><li class="tag">Extended ACL</li><li class="tag">DHCP snooping</li><li class="tag">Sticky port security</li>
+        <li class="tag">Cisco IOS &amp; Packet Tracer</li><li class="tag">OSPF multi-area, MD5 auth</li><li class="tag">VLAN trunking / SVI</li><li class="tag">Extended ACL</li><li class="tag">DHCP snooping</li><li class="tag">Sticky port security</li><li class="tag">Pi-hole DNS sinkhole</li><li class="tag">DHCP reservation</li>
       </ul>
     </article>
     <article class="reveal rounded-xl border border-l-2 border-edge border-l-red-500 bg-card p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-red-500 hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
       <h3 class="font-display text-lg font-semibold"><span class="mr-2 font-mono text-red-500" aria-hidden="true">//</span>Protocols &amp; Cloud</h3>
       <ul class="flex flex-wrap gap-2 mt-4">
-        <li class="tag">Firebase RTDB &amp; Storage</li><li class="tag">ESP-NOW</li><li class="tag">REST API (CallMeBot)</li><li class="tag">MQTT</li><li class="tag">Server-Sent Events</li><li class="tag">I2C / SPI / UART</li><li class="tag">Headless Linux</li><li class="tag">Sensor telemetry (ToF, ultrasonic, ACS712)</li>
+        <li class="tag">Firebase RTDB &amp; Storage</li><li class="tag">ESP-NOW</li><li class="tag">REST API (CallMeBot)</li><li class="tag">MQTT</li><li class="tag">Server-Sent Events</li><li class="tag">I2C / SPI / UART</li><li class="tag">Headless Linux (SSH, systemd, cron)</li><li class="tag">Sensor telemetry (ToF, ultrasonic, ACS712)</li>
       </ul>
     </article>
   </div>
@@ -306,6 +306,26 @@ tailwind.config = { theme: { extend: {
         </div>
       </div>
     </article>
+
+    <!-- 08 Linux Ad Blocker (bottom row) -->
+    <article data-cat="network" data-id="linux" class="project reveal flex flex-col overflow-hidden rounded-xl border border-l-[3px] border-edge border-l-transparent bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-purple-500/50 hover:border-l-sensor hover:shadow-[0_0_25px_rgba(124,58,237,0.15)]">
+      <div class="relative aspect-video overflow-hidden border-b border-slate-800 bg-frame transition-[height] duration-300" data-slider>
+        <img data-slide src="assets/linux_adblocker.png" alt="Network-Wide Ad Blocker on a repurposed set-top box" class="absolute inset-0 h-full w-full object-contain opacity-100" onerror="this.style.display='none'">
+      </div>
+      <div class="flex flex-1 flex-col p-6">
+        <p class="font-mono text-xs text-sensor">Network &amp; Linux</p>
+        <h3 class="font-display text-xl font-bold mt-2">Network-Wide Ad Blocker (Pi-hole)</h3>
+        <p class="text-mute text-sm leading-relaxed mt-3">A Pi-hole DNS sinkhole running on a repurposed Android set-top box, blocking ads and trackers for every device on the Wi-Fi, including Smart TVs and mobile games, with nothing to install on the clients.</p>
+        <dl class="spec font-mono text-xs grid grid-cols-[auto_1fr] gap-x-5 gap-y-2 mt-4">
+          <dt>Hardware</dt><dd>Repurposed B860H STB</dd><dt>OS</dt><dd>Armbian Bookworm</dd><dt>Service</dt><dd>Pi-hole, Cloudflare upstream</dd><dt>Admin</dt><dd>Headless SSH</dd><dt>Automation</dt><dd>cron reboot, systemd masking</dd><dt>Network</dt><dd>DHCP reservation, static IP</dd>
+        </dl>
+        <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+          <ul class="flex flex-wrap gap-2"><li class="tag">Linux</li><li class="tag">Pi-hole</li><li class="tag">Armbian</li></ul>
+          <!-- TODO: replace with the real repo URL -->
+          <a href="https://github.com/Apeirithy" target="_blank" rel="noopener" class="text-sm text-indigo-300 transition-colors hover:text-sensor">GitHub ↗</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -378,7 +398,8 @@ const VIDEOS = {
   vending: 'EqsmP9JuczM',
   metervin: '',
   hydroponic: 'wRM6VF9FyS4',
-  trolley: '1I2mnlgz9PM'
+  trolley: '1I2mnlgz9PM',
+  linux: ''
 };
 const vmodal = document.getElementById('vmodal');
 const vframe = document.getElementById('vframe');
@@ -473,7 +494,7 @@ const lines = [
   ['Nicholas Laurensius Halim, Computer Engineering @ BINUS University', ''],
   ['', ''],
   ['$ cat focus.txt', 'text-ink'],
-  ['Embedded systems, IoT, network infrastructure, digital logic', ''],
+  ['Embedded systems, IoT, automation, network infrastructure, Linux, digital logic', ''],
   ['', ''],
   ['$ contact --list', 'text-ink'],
   ['github    https://github.com/apeirithy', 'text-indigo-300'],
