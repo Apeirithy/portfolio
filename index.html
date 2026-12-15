@@ -154,7 +154,13 @@ tailwind.config = { theme: { extend: {
 <!-- PROJECTS -->
 <section id="projects" class="max-w-6xl mx-auto px-5 pb-24">
   <div class="reveal flex flex-wrap items-end justify-between gap-6">
-    <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Selected Engineering Projects</h2>
+    <div>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">Selected Engineering Projects</h2>
+      <p class="mt-3 inline-flex items-center gap-2 text-sm text-mute">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-sensor px-2.5 py-0.5 text-xs font-semibold text-white"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch demo</span>
+        Click the red button on a project to see the prototype in action.
+      </p>
+    </div>
     <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
       <button class="filter-btn rounded-lg border border-edge bg-frame px-4 py-2 text-sm text-mute transition-all duration-200 hover:border-purple-500/60 hover:text-ink active:scale-95" data-filter="all" aria-pressed="true">All</button>
       <button class="filter-btn rounded-lg border border-edge bg-frame px-4 py-2 text-sm text-mute transition-all duration-200 hover:border-purple-500/60 hover:text-ink active:scale-95" data-filter="embedded" aria-pressed="false">Embedded &amp; IoT</button>
@@ -409,17 +415,33 @@ cards.forEach(card => {
   const vid = VIDEOS[card.dataset.id];
   if (!vid) return;
   const title = card.querySelector('h3').textContent.trim();
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'inline-flex items-center gap-2 rounded-lg border border-sensor/70 px-3 py-1.5 text-sm text-red-300 transition-all duration-200 hover:border-sensor hover:bg-sensor/10 hover:text-red-200 hover:shadow-[0_0_14px_rgba(239,68,68,0.45)] active:scale-95';
-  btn.setAttribute('aria-label', 'Watch demo video: ' + title);
-  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch demo';
-  btn.addEventListener('click', () => {
-    lastFocus = btn;
+  const playIcon = '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+
+  const openVideo = (trigger) => {
+    lastFocus = trigger;
     vtitle.textContent = title;
     vframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0';
     vmodal.showModal();
-  });
+  };
+
+  // 1) Badge on the thumbnail (top-right, pulsing) so it is seen without scrolling
+  const box = card.querySelector('[data-slider]');
+  const badge = document.createElement('button');
+  badge.type = 'button';
+  badge.className = 'pulse absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-full bg-sensor px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-red-500 active:scale-95';
+  badge.setAttribute('aria-label', 'Watch demo video: ' + title);
+  badge.innerHTML = playIcon + 'Watch demo';
+  badge.addEventListener('click', () => openVideo(badge));
+  box.appendChild(badge);
+
+  // 2) Solid button at the bottom of the card, next to GitHub
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'inline-flex items-center gap-2 rounded-lg bg-sensor px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-red-500 hover:shadow-[0_0_18px_rgba(239,68,68,0.55)] active:scale-95';
+  btn.setAttribute('aria-label', 'Watch demo video: ' + title);
+  btn.innerHTML = playIcon + 'Watch demo';
+  btn.addEventListener('click', () => openVideo(btn));
+
   const gh = card.querySelector('a[href*="github.com"]');
   const wrap = document.createElement('div');
   wrap.className = 'flex items-center gap-4';
